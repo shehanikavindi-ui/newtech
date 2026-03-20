@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | New Tech</title>
+
+    <!-- stylesheets -->
+    <link rel="stylesheet" href="css/bootstrap.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+
+    <link rel="icon" href="resources/logo.png" />
+</head>
+
+<body>
+
+    <header class="w-100 header">
+        <div class="header-top">
+            <p>Limited time: Buy any laptop & get a free wireless mouse! 🖱️</p>
+        </div>
+        <div class="header-center">
+            <div class="header-center-title" onclick="gotoHome();">
+                <h1>NEW <span>TECH</span></h1>
+            </div>
+            <div class="header-center-btns">
+                <button onclick="gotoSearch();"><i class="bi bi-search-heart-fill"></i></button>
+                <button onclick="gotoWishlist();"><i class="bi bi-suit-heart-fill"></i></button>
+                <button onclick="gotoCart();"><i class="bi bi-bag-check-fill"></i></button>
+                <button onclick="gotoProfile();"><i class="bi bi-person-fill"></i></button>
+                <button class="d-lg-none d-md-none d-sm-block canvas-btn btn btn-outline-dark" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
+                    <i class="bi bi-justify"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-wrapper">
+        <div>
+            <div class="section-title">Shopping Cart</div>
+            <div class="item-count" id="itemCountLabel">4 items in your cart</div>
+            <div class="row">
+                <div class="col-6">
+                    <div class="select-bar">
+                        <input type="checkbox" id="selectAll" />
+                        <label for="selectAll" style="cursor:pointer;">Select All Items</label>
+                        <button class="delete-selected"><i class="bi bi-trash3"></i> Delete
+                            Selected</button>
+                    </div>
+                    <div id="cartItems">
+
+                        <div class="cart-item">
+                            <input type="checkbox" class="item-check" />
+                            <div class="item-img-placeholder">
+                                <img src="resources/products/6.png" alt="">
+                            </div>
+                            <div class="item-info">
+                                <div class="item-name">Moto 360 Gen 3 Smartwatch</div>
+                                <div class="item-price">$149.99</div>
+                                <div class="item-variant">WEARABLE · White</div>
+                            </div>
+                            <div class="item-actions">
+                                <div class="qty-control">
+                                    <button class="qty-btn">-</button>
+                                    <input class="qty-num" type="number" value="1" min="1" />
+                                    <button class="qty-btn">+</button>
+                                </div>
+                                <div class="icon-btns">
+                                    <button class="icon-btn delete" title="Remove"><i class="bi bi-trash3"></i></button>
+                                    <button class="icon-btn wishlist" title="Save to wishlist"><i
+                                            class="bi bi-heart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cart-item">
+                            <input type="checkbox" class="item-check" />
+                            <div class="item-img-placeholder">
+                                <img src="resources/products/2.png" alt="">
+                            </div>
+                            <div class="item-info">
+                                <div class="item-name">Logitech G Pro X Superlight Wireless Mouse</div>
+                                <div class="item-price">$119.99</div>
+                                <div class="item-variant">ACCESSORIES · bluetooth · wireless</div>
+                            </div>
+                            <div class="item-actions">
+                                <div class="qty-control">
+                                    <button class="qty-btn">-</button>
+                                    <input class="qty-num" type="number" value="1" min="1" id="qty-item-2" />
+                                    <button class="qty-btn">+</button>
+                                </div>
+                                <div class="icon-btns">
+                                    <button class="icon-btn delete" title="Remove"><i class="bi bi-trash3"></i></button>
+                                    <button class="icon-btn wishlist" title="Save to wishlist"><i
+                                            class="bi bi-heart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cart-item">
+                            <input type="checkbox" class="item-check" />
+                            <div class="item-img-placeholder">
+                                <img src="resources/products/6.png" alt="">
+                            </div>
+                            <div class="item-info">
+                                <div class="item-name">Moto 360 Gen 3 Smartwatch</div>
+                                <div class="item-price">$149.99</div>
+                                <div class="item-variant">WEARABLE · White</div>
+                            </div>
+                            <div class="item-actions">
+                                <div class="qty-control">
+                                    <button class="qty-btn">-</button>
+                                    <input class="qty-num" type="number" value="1" min="1" />
+                                    <button class="qty-btn">+</button>
+                                </div>
+                                <div class="icon-btns">
+                                    <button class="icon-btn delete" title="Remove"><i class="bi bi-trash3"></i></button>
+                                    <button class="icon-btn wishlist" title="Save to wishlist"><i
+                                            class="bi bi-heart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cart-item">
+                            <input type="checkbox" class="item-check" />
+                            <div class="item-img-placeholder">
+                                <img src="resources/products/2.png" alt="">
+                            </div>
+                            <div class="item-info">
+                                <div class="item-name">Logitech G Pro X Superlight Wireless Mouse</div>
+                                <div class="item-price">$119.99</div>
+                                <div class="item-variant">ACCESSORIES · bluetooth · wireless</div>
+                            </div>
+                            <div class="item-actions">
+                                <div class="qty-control">
+                                    <button class="qty-btn">-</button>
+                                    <input class="qty-num" type="number" value="1" min="1" id="qty-item-2" />
+                                    <button class="qty-btn">+</button>
+                                </div>
+                                <div class="icon-btns">
+                                    <button class="icon-btn delete" title="Remove"><i class="bi bi-trash3"></i></button>
+                                    <button class="icon-btn wishlist" title="Save to wishlist"><i
+                                            class="bi bi-heart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="summary-card col-6">
+                    <div class="summary-title">Order Summary</div>
+
+                    <div class="summary-row">
+                        <span>Subtotal (<span id="summaryCount">4</span> items)</span>
+                        <span id="subtotalVal">$1,058.97</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping Fee</span>
+                        <span id="shippingVal">$5.50</span>
+                    </div>
+                    <div class="summary-row discount">
+                        <span>Discount</span>
+                        <span id="discountVal">- $8.20</span>
+                    </div>
+
+                    <hr class="summary-divider" />
+
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <span class="total-amount" id="totalVal">$1,056.27</span>
+                    </div>
+
+                    <div class="promo-wrap">
+                        <input type="text" class="promo-input" placeholder="Promo code..."/>
+                        <button class="promo-btn">Apply</button>
+                    </div>
+                    <div id="promoMsg" style="font-size:0.78rem;margin-bottom:0.8rem;display:none;"></div>
+
+                    <button class="checkout-btn">
+                        Checkout &nbsp;<i class="bi bi-arrow-right-circle-fill"></i>
+                    </button>
+
+                    <div class="payment-title">ACCEPTED PAYMENTS</div>
+                    <div class="payment-icons">
+                        <div class="payment-badge visa-badge">VISA</div>
+                        <div class="payment-badge paypal-badge">PayPal</div>
+                        <div class="payment-badge mc-badge">MC</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="footer mt-5">
+        <span>© 2025 <strong>New Tech</strong>. All rights reserved.</span>
+        <span class="footer-divider">|</span>
+        <span>Designed & Developed by <strong>Admin Team</strong></span>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <script src="js/bootstrap.bundle.js"></script>
+</body>
+
+</html>

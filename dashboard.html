@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Tech</title>
+
+    <!-- stylesheets -->
+    <link rel="stylesheet" href="css/bootstrap.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+
+    <link rel="icon" href="resources/logo.png" />
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <div class="dashboard-header-lhs ms-5">
+            <h1 class="dashboard-header-brand-name">New Tech</h1>
+            <span class="ms-2">ADMIN</span>
+        </div>
+        <div class="dashboard-header-rhs me-5">
+            <span class="dashboard-header-date me-4">✦ Sunday, 15 March</span>
+
+            <button class="dashboard-header-admin-btn" onclick="showSection('profile');">
+                <img src="resources/pfp.jpg" alt="" class="admin-pfp">
+                &nbsp; Admin</button>
+        </div>
+    </header>
+
+    <div class="row w-100 mx-0">
+        <aside class="dashboard-side-bar">
+            <div class="row-cols-1 ms-3">
+
+                <p class="dashboard-side-bar-cat">MAIN</p>
+                <button class="dashboard-side-bar-btn active" onclick="showSection('dashboard');">
+                    <i class="bi bi-grid"></i> Dashboard
+                </button>
+
+                <p class="dashboard-side-bar-cat">CATALOGUE</p>
+                <button class="dashboard-side-bar-btn" onclick="showSection('products');">
+                    <i class="bi bi-box-seam"></i> Products
+                </button>
+                <button class="dashboard-side-bar-btn" onclick="showSection('addproduct');">
+                    <i class="bi bi-plus-circle"></i> Add Product
+                </button>
+                <button class="dashboard-side-bar-btn" onclick="showSection('inventory');">
+                    <i class="bi bi-stack"></i> Inventory
+                </button>
+
+                <p class="dashboard-side-bar-cat">STORE</p>
+                <button class="dashboard-side-bar-btn" onclick="showSection('orders');">
+                    <i class="bi bi-bag-check"></i> Orders
+                </button>
+                <button class="dashboard-side-bar-btn" onclick="showSection('customers');">
+                    <i class="bi bi-people"></i> Customers
+                </button>
+
+                <p class="dashboard-side-bar-cat">ACCOUNT</p>
+                <button class="dashboard-side-bar-btn" onclick="showSection('profile');">
+                    <i class="bi bi-person-circle"></i> My Profile
+                </button>
+                <br><br><br>
+                <button class="dashboard-side-bar-btn text-danger" onclick="showSection('logout');">
+                    <i class="bi bi-box-arrow-left text-danger"></i> Log Out
+                </button>
+            </div>
+        </aside>
+        <main class="dashboard-main">
+
+            <!-- Dashboard section -->
+            <section class="dashboard-sec active" id="sec-dashboard">
+                <p class="dashboard-title">Dashboard</p>
+                <p class="dashboard-sub">Welcome back, Admin01 ⋆✮</p>
+
+                <div class="row row-cols-md-4 w-100 mx-0 g-3">
+
+                    <div class="col">
+                        <div class="dashboard-stat-card">
+                            <div class="dashboard-stat-card-icon"><i class="bi bi-bag-check"></i></div>
+                            <div class="dashboard-stat-card-body">
+                                <div class="dashboard-stat-card-label">Total Orders</div>
+                                <div class="dashboard-stat-card-value">
+                                    <h2>562</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="dashboard-stat-card">
+                            <div class="dashboard-stat-card-icon"><i class="bi bi-people"></i></div>
+                            <div class="dashboard-stat-card-body">
+                                <div class="dashboard-stat-card-label">Customers</div>
+                                <div class="dashboard-stat-card-value">
+                                    <h2>429</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="dashboard-stat-card">
+                            <div class="dashboard-stat-card-icon"><i class="bi bi-box-seam"></i></div>
+                            <div class="dashboard-stat-card-body">
+                                <div class="dashboard-stat-card-label">Products</div>
+                                <div class="dashboard-stat-card-value">
+                                    <h2>127</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="dashboard-stat-card">
+                            <div class="dashboard-stat-card-icon"><i class="bi bi-currency-dollar"></i></div>
+                            <div class="dashboard-stat-card-body">
+                                <div class="dashboard-stat-card-label">Total Earnings</div>
+                                <div class="dashboard-stat-card-value">
+                                    <h2>451, 245</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="dashboard-title text-center mt-5 text-danger">Low Stock ⤵︎</p>
+                <p class="dashboard-sub text-center text-danger">Restock & Update the Inventory</p>
+                <div class="dashboard-products-card mt-3">
+                    <div class="dashboard-products-table-wrap">
+                        <table class="dashboard-products-table" id="products-table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboard-products-table-body">
+                                <tr>
+                                    <td><img src="resources/products/1.png" /></td>
+                                    <td>Apple AirPods (2nd Generation) with Charging Case</td>
+                                    <td>Audio</td>
+                                    <td>$79.99</td>
+                                    <td class="text-danger">7</td>
+                                    <td><button class="update-btn">update</button></td>
+                                </tr>
+                                <tr>
+                                    <td><img src="resources/products/2.png" /></td>
+                                    <td>Logitech G Pro X Superlight Wireless Mouse</td>
+                                    <td>Accessories</td>
+                                    <td>$119.99</td>
+                                    <td class="text-danger">2</td>
+                                    <td><button class="update-btn">update</button></td>
+                                </tr>
+                                <tr>
+                                    <td><img src="resources/products/6.png" /></td>
+                                    <td>Moto 360 Gen 3 Smartwatch</td>
+                                    <td>Wearable</td>
+                                    <td>$149.99</td>
+                                    <td class="text-danger">4</td>
+                                    <td><button class="update-btn">update</button></td>
+                                </tr>
+                                <tr>
+                                    <td><img src="resources/products/7.png" /></td>
+                                    <td>Samsung Galaxy A17 (6GB RAM | 128GB)</td>
+                                    <td>Smartphones</td>
+                                    <td>$207.99</td>
+                                    <td class="text-danger">2</td>
+                                    <td><button class="update-btn">update</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- Products section -->
+            <section class="dashboard-sec" id="sec-products">
+                <div class="dashboard-products">
+                    <p class="dashboard-title">Products</p>
+                    <p class="dashboard-sub">manage your product catalogue</p>
+
+                    <div
+                        style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.2rem; flex-wrap:wrap; gap:0.8rem;">
+                        <div class="dashboard-search col-6">
+                            <i class="bi bi-search"></i>
+                            <input type="text" id="product-search" placeholder="Search products..." />
+                        </div>
+                        <button class="dashboard-btn" onclick="showSection('addproduct');">
+                            <i class="bi bi-plus-lg"></i> Add Product
+                        </button>
+                    </div>
+
+                    <div class="dashboard-products-card mt-5">
+                        <div class="dashboard-products-table-wrap">
+                            <table class="dashboard-products-table" id="products-table">
+                                <thead>
+                                    <tr>
+                                        <th>Image</th>
+                                        <th>Product</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboard-products-table-body">
+                                    <tr>
+                                        <td><img src="resources/products/1.png" /></td>
+                                        <td>Apple AirPods (2nd Generation) with Charging Case</td>
+                                        <td>Audio</td>
+                                        <td>$79.99</td>
+                                        <td>217</td>
+                                        <td><button class="update-btn">update</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><img src="resources/products/2.png" /></td>
+                                        <td>Logitech G Pro X Superlight Wireless Mouse</td>
+                                        <td>Accessories</td>
+                                        <td>$119.99</td>
+                                        <td>238</td>
+                                        <td><button class="update-btn">update</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><img src="resources/products/3.png" /></td>
+                                        <td>Mivi Collar Flash Neckband Earphones</td>
+                                        <td>Audio</td>
+                                        <td>$24.99</td>
+                                        <td>389</td>
+                                        <td><button class="update-btn">update</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><img src="resources/products/4.png" /></td>
+                                        <td>JBL Tune 710BT Over-Ear Headphones</td>
+                                        <td>Audio</td>
+                                        <td>$59.99</td>
+                                        <td>354</td>
+                                        <td><button class="update-btn">update</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><img src="resources/products/5.png" /></td>
+                                        <td>Logitech K380 Keyboard</td>
+                                        <td>Accessories</td>
+                                        <td>$59.99</td>
+                                        <td>675</td>
+                                        <td><button class="update-btn">update</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><img src="resources/products/6.png" /></td>
+                                        <td>Moto 360 Gen 3 Smartwatch</td>
+                                        <td>Wearable</td>
+                                        <td>$149.99</td>
+                                        <td>87</td>
+                                        <td><button class="update-btn">update</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><img src="resources/products/7.png" /></td>
+                                        <td>Samsung Galaxy A17 (6GB RAM | 128GB)</td>
+                                        <td>Smartphones</td>
+                                        <td>$207.99</td>
+                                        <td>32</td>
+                                        <td><button class="update-btn">update</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><img src="resources/products/8.png" /></td>
+                                        <td>Lenovo LOQ 15ARP10E Gaming – Ryzen 7</td>
+                                        <td>Laptops</td>
+                                        <td>$207.99</td>
+                                        <td>42</td>
+                                        <td><button class="update-btn">update</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><img src="resources/products/9.png" /></td>
+                                        <td>SHARP 32 INCH LED TV</td>
+                                        <td>TV & Home Theatre</td>
+                                        <td>$189.99</td>
+                                        <td>55</td>
+                                        <td><button class="update-btn">update</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><img src="resources/products/10.png" /></td>
+                                        <td>Blackview Tab 90 8GB RAM 128GB</td>
+                                        <td>Tablets</td>
+                                        <td>$154.22</td>
+                                        <td>65</td>
+                                        <td><button class="update-btn">update</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add product section -->
+            <div class="dashboard-sec" id="sec-addproduct">
+                <p class="dashboard-title">Add Product</p>
+                <p class="dashboard-sub">add a new product to the catalogue</p>
+
+                <div class="add-product-card mt-5">
+                    <div class="add-product-form-grid">
+                        <div>
+                            <label class="add-product-label">Product Title</label>
+                            <div class="col-12" style="margin-bottom:0;">
+                                <input type="text" class="add-product-inp" placeholder=" " />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="add-product-label">Price (USD)</label>
+                            <div class="col-12" style="margin-bottom:0;">
+                                <input type="text" class="add-product-inp" placeholder=" " required />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="add-product-label">Category</label>
+                            <select class="add-product-select">
+                                <option value="0">Select category...</option>
+                                <option value="1">SmartPhones</option>
+                                <option value="1">TV & Home Theatre</option>
+                                <option value="1">Laptops</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="add-product-label">Brand</label>
+                            <select class="add-product-select">
+                                <option value="0">Select brand...</option>
+                                <option value="1">Apple</option>
+                                <option value="1">Lenovo</option>
+                                <option value="1">Dell</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:1rem;">
+                        <label class="add-product-label">Description</label>
+                        <textarea class="add-product-textarea" placeholder="Product description..."></textarea>
+                    </div>
+
+                    <div style="margin-top:1rem;">
+                        <label class="add-product-label">Product Images</label>
+                        <div class="add-product-upload">
+                            <i class="bi bi-cloud-arrow-up"></i>
+                            <p>Click to upload images<br><span style="font-size:0.68rem;">JPG, PNG — max 5 images</span>
+                            </p>
+                            <input type="file" multiple accept="image/*" style="display:none;">
+                        </div>
+                        <div id="add-product-image-preview"
+                            style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.8rem;">
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:0.8rem; margin-top:1.5rem; justify-content:flex-end;">
+                        <button class="dashboard-cancel-btn" onclick="showSection('products');">Cancel</button>
+                        <button class="dashboard-btn">
+                            <i class="bi bi-plus-lg"></i> Add Product
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Inventory -->
+            <div class="dashboard-sec" id="sec-inventory">
+                <p class="dashboard-title">Inventory</p>
+                <p class="dashboard-sub">restock products and track history</p>
+
+                <div class="add-product-card">
+                    <div class="add-product-card-title mt-4 mb-3">Add Stock</div>
+                    <div class="add-product-form-grid">
+                        <div>
+                            <label class="add-product-label">Product</label>
+                            <select class="add-product-select" id="inv_product">
+                                <option value="">Select product...</option>
+                                <option value="1">Moto 360 Gen 3 Smartwatch</option>
+                                <option value="1">Samsung Galaxy A17 (6GB RAM | 128GB)</option>
+                                <option value="1">Lenovo LOQ 15ARP10E Gaming – Ryzen 7</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="add-product-label">Quantity to Add</label>
+                            <div class="inp-wrap" style="margin-bottom:0;">
+                                <input type="number" class="add-product-inp" placeholder="Enter Quantity" min="1">
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:flex; justify-content:flex-end; margin-top:1rem;">
+                        <button class="dashboard-btn">
+                            <i class="bi bi-plus-lg"></i> Add Stock
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dashboard-products-card">
+                    <div class="add-product-card-title">Restock History</div>
+                    <div class="dashboard-products-table-wrap mt-3">
+                        <table class="dashboard-products-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Qty Added</th>
+                                    <th>Added By</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboard-products-table-body">
+                                <tr>
+                                    <td>Apple AirPods (2nd Generation) with Charging Case</td>
+                                    <td>45</td>
+                                    <td>admin01</td>
+                                    <td>2025-01-04</td>
+                                </tr>
+                                <tr>
+                                    <td>Logitech G Pro X Superlight Wireless Mouse</td>
+                                    <td>30</td>
+                                    <td>admin02</td>
+                                    <td>2025-01-07</td>
+                                </tr>
+                                <tr>
+                                    <td>Mivi Collar Flash Neckband Earphones</td>
+                                    <td>60</td>
+                                    <td>admin01</td>
+                                    <td>2025-01-10</td>
+                                </tr>
+                                <tr>
+                                    <td>JBL Tune 710BT Over-Ear Headphones</td>
+                                    <td>25</td>
+                                    <td>admin03</td>
+                                    <td>2025-01-13</td>
+                                </tr>
+                                <tr>
+                                    <td>Logitech K380 Keyboard</td>
+                                    <td>50</td>
+                                    <td>admin02</td>
+                                    <td>2025-01-18</td>
+                                </tr>
+                                <tr>
+                                    <td>Moto 360 Gen 3 Smartwatch</td>
+                                    <td>20</td>
+                                    <td>admin01</td>
+                                    <td>2025-01-22</td>
+                                </tr>
+                                <tr>
+                                    <td>Samsung Galaxy A17 (6GB RAM | 128GB)</td>
+                                    <td>35</td>
+                                    <td>admin03</td>
+                                    <td>2025-02-01</td>
+                                </tr>
+                                <tr>
+                                    <td>Lenovo LOQ 15ARP10E Gaming – Ryzen 7</td>
+                                    <td>15</td>
+                                    <td>admin02</td>
+                                    <td>2025-02-05</td>
+                                </tr>
+                                <tr>
+                                    <td>SHARP 32 INCH LED TV</td>
+                                    <td>18</td>
+                                    <td>admin01</td>
+                                    <td>2025-02-11</td>
+                                </tr>
+                                <tr>
+                                    <td>Blackview Tab 90 8GB RAM 128GB</td>
+                                    <td>40</td>
+                                    <td>admin03</td>
+                                    <td>2025-02-14</td>
+                                </tr>
+                                <tr>
+                                    <td>Apple AirPods (2nd Generation) with Charging Case</td>
+                                    <td>20</td>
+                                    <td>admin02</td>
+                                    <td>2025-02-20</td>
+                                </tr>
+                                <tr>
+                                    <td>Samsung Galaxy A17 (6GB RAM | 128GB)</td>
+                                    <td>28</td>
+                                    <td>admin01</td>
+                                    <td>2025-03-01</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Orders -->
+            <div class="dashboard-sec" id="sec-orders">
+                <p class="dashboard-title">Orders</p>
+                <p class="dashboard-sub">view and update order statuses</p>
+
+                <div
+                    style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.2rem; flex-wrap:wrap; gap:0.8rem;">
+                    <div class="dashboard-search col-6">
+                        <i class="bi bi-search"></i>
+                        <input type="text" placeholder="Search by order ID or customer...">
+                    </div>
+                    <select class="dashboard-select col-2">
+                        <option value="">All Statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="dashboard-products-card">
+                    <div class="add-product-table-wrap">
+                        <table class="dashboard-products-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Update</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboard-products-body">
+                                <tr>
+                                    <td>#ORD-1001</td>
+                                    <td>Shehani Kavindi</td>
+                                    <td>Apple AirPods x2, Logitech K380 x1</td>
+                                    <td>$219.97</td>
+                                    <td>2025-01-05</td>
+                                    <td>Delivered</td>
+                                    <td><button class="update-btn">update</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-1002</td>
+                                    <td>Thinula Girihagama</td>
+                                    <td>Samsung Galaxy A17 x1</td>
+                                    <td>$207.99</td>
+                                    <td>2025-01-09</td>
+                                    <td>Pending</td>
+                                    <td><button class="update-btn">update</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-1003</td>
+                                    <td>Numaya Kavindya</td>
+                                    <td>JBL Tune 710BT x1, Mivi Neckband x2</td>
+                                    <td>$109.97</td>
+                                    <td>2025-01-14</td>
+                                    <td>Processing</td>
+                                    <td><button class="update-btn">update</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-1004</td>
+                                    <td>Vinuthi Nimsara</td>
+                                    <td>Lenovo LOQ Gaming Laptop x1</td>
+                                    <td>$207.99</td>
+                                    <td>2025-01-19</td>
+                                    <td>Delivered</td>
+                                    <td><button class="update-btn">update</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-1005</td>
+                                    <td>Hiruni Kawya</td>
+                                    <td>Moto 360 Smartwatch x1, Logitech Mouse x1</td>
+                                    <td>$269.98</td>
+                                    <td>2025-01-25</td>
+                                    <td>Shipped</td>
+                                    <td><button class="update-btn">update</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-1006</td>
+                                    <td>Deepika Kuruppu</td>
+                                    <td>SHARP 32 INCH LED TV x1</td>
+                                    <td>$189.99</td>
+                                    <td>2025-02-02</td>
+                                    <td>Cancelled</td>
+                                    <td><button class="update-btn">update</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-1007</td>
+                                    <td>Damith Suranga</td>
+                                    <td>Blackview Tab 90 x1, Apple AirPods x1</td>
+                                    <td>$234.21</td>
+                                    <td>2025-02-07</td>
+                                    <td>Delivered</td>
+                                    <td><button class="update-btn">update</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-1008</td>
+                                    <td>Asanka Bandara</td>
+                                    <td>Logitech K380 x2, Mivi Neckband x1</td>
+                                    <td>$144.97</td>
+                                    <td>2025-02-13</td>
+                                    <td>Processing</td>
+                                    <td><button class="update-btn">update</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-1009</td>
+                                    <td>Chathurika Peramune</td>
+                                    <td>Samsung Galaxy A17 x1, Logitech Mouse x1</td>
+                                    <td>$327.98</td>
+                                    <td>2025-02-18</td>
+                                    <td>Shipped</td>
+                                    <td><button class="update-btn">update</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-1010</td>
+                                    <td>Zainab Faiser</td>
+                                    <td>JBL Tune 710BT x2</td>
+                                    <td>$119.98</td>
+                                    <td>2025-02-22</td>
+                                    <td>Pending</td>
+                                    <td><button class="update-btn">update</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-1011</td>
+                                    <td>Thinula Girihagama</td>
+                                    <td>Lenovo LOQ Gaming Laptop x1, Logitech K380 x1</td>
+                                    <td>$267.98</td>
+                                    <td>2025-03-01</td>
+                                    <td>Delivered</td>
+                                    <td><button class="update-btn">update</button></td>
+                                </tr>
+                                <tr>
+                                    <td>#ORD-1012</td>
+                                    <td>Sapna Dulhani</td>
+                                    <td>Moto 360 Smartwatch x1, Blackview Tab 90 x1</td>
+                                    <td>$304.21</td>
+                                    <td>2025-03-06</td>
+                                    <td>Shipped</td>
+                                    <td><button class="update-btn">update</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Customers -->
+            <div class="dashboard-sec" id="sec-customers">
+                <p class="dashboard-title">Customers</p>
+                <p class="dashboard-sub">registered customer accounts</p>
+
+                <div style="margin-bottom:1.2rem;">
+                    <div class="dashboard-search">
+                        <i class="bi bi-search"></i>
+                        <input type="text" placeholder="Search by name or email...">
+                    </div>
+                </div>
+
+                <div class="dashboard-products-card">
+                    <div class="dashboard-products-table-wrap">
+                        <table class="dashboard-products-table mt-4">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>City</th>
+                                    <th>Joined</th>
+                                    <th>Verified</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboard-products-body">
+                                <tr>
+                                    <td>Shehani Kavindi</td>
+                                    <td>shehanikavindi@gmail.com</td>
+                                    <td>0712345678</td>
+                                    <td>Colombo</td>
+                                    <td>2024-03-12</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Thinula Girihagama</td>
+                                    <td>thinulagirihagama@gmail.com</td>
+                                    <td>0723456789</td>
+                                    <td>Kandy</td>
+                                    <td>2024-04-05</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Numaya Kavindya</td>
+                                    <td>numayakavindya@gmail.com</td>
+                                    <td>0734567890</td>
+                                    <td>Galle</td>
+                                    <td>2024-04-18</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Vinuthi Nimsara</td>
+                                    <td>vinuthinimsara@gmail.com</td>
+                                    <td>0745678901</td>
+                                    <td>Matara</td>
+                                    <td>2024-05-02</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Hiruni Kawya</td>
+                                    <td>hirunikawya@gmail.com</td>
+                                    <td>0756789012</td>
+                                    <td>Negombo</td>
+                                    <td>2024-05-14</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Deepika Kuruppu</td>
+                                    <td>deepikakuruppu@gmail.com</td>
+                                    <td>0767890123</td>
+                                    <td>Kurunegala</td>
+                                    <td>2024-06-01</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Damith Suranga</td>
+                                    <td>damithsuranga@gmail.com</td>
+                                    <td>0778901234</td>
+                                    <td>Ratnapura</td>
+                                    <td>2024-06-20</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Asanka Bandara</td>
+                                    <td>asankabandara@gmail.com</td>
+                                    <td>0789012345</td>
+                                    <td>Anuradhapura</td>
+                                    <td>2024-07-08</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Chathurika Peramune</td>
+                                    <td>chaturikaperamune@gmail.com</td>
+                                    <td>0790123456</td>
+                                    <td>Polonnaruwa</td>
+                                    <td>2024-07-25</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Zainab Faiser</td>
+                                    <td>zainabfaiser@gmail.com</td>
+                                    <td>0701234567</td>
+                                    <td>Batticaloa</td>
+                                    <td>2024-08-10</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Chanul Nakandala</td>
+                                    <td>chanulnakandala@gmail.com</td>
+                                    <td>0712345670</td>
+                                    <td>Hambantota</td>
+                                    <td>2024-08-22</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Nethsara Girihagama</td>
+                                    <td>nethsaragirihagama@gmail.com</td>
+                                    <td>0723456780</td>
+                                    <td>Badulla</td>
+                                    <td>2024-09-05</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Sapna Dulhani</td>
+                                    <td>sapnadulhani@gmail.com</td>
+                                    <td>0734567800</td>
+                                    <td>Jaffna</td>
+                                    <td>2024-09-18</td>
+                                    <td>Yes</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- profile -->
+            <div class="dashboard-sec" id="sec-profile">
+                <p class="dashboard-title">My Profile</p>
+                <p class="dashboard-sub">manage your admin account</p>
+
+                <div class="dashboard-card">
+                    <div style="display:flex; flex-wrap:wrap;">
+
+                        <div class="dashboard-profile-avatar-wrap" style="min-width:14rem; flex:0 0 auto;">
+                            <img class="dashboard-profile-avatar" src="resources/pfp.jpg" alt="profile pic">
+                            <div class="dashboard-profile-name">
+                                <h4>Admin01</h4>
+                            </div>
+                            <div class="dashboard-profile-role">
+                                <h6>ADMIN</h6>
+                            </div>
+                            <button class="dashboard-btn" style="margin-top:0.8rem;">
+                                <i class="bi bi-camera"></i> Change Photo
+                            </button>
+                        </div>
+
+                        <div style="flex:1; padding:1.5rem; min-width:0;">
+                            <div class="add-product-form-grid">
+                                <div>
+                                    <label class="add-product-label">Full Name</label>
+                                    <div class="inp-wrap" style="margin-bottom:0;">
+                                        <input type="text" class="add-product-inp" placeholder=" "
+                                            value="Shehani Kavindi">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="add-product-label">Username</label>
+                                    <div class="inp-wrap" style="margin-bottom:0;">
+                                        <input type="text" class="add-product-inp" placeholder=" " value="admin01">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="add-product-label">Email</label>
+                                    <div class="inp-wrap" style="margin-bottom:0;">
+                                        <input type="email" id="prof_email" class="add-product-inp" placeholder=" "
+                                            value="shehanikavindi@gmail.com" readonly>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="add-product-label">Account Status</label>
+                                    <div class="inp-wrap" style="margin-bottom:0;">
+                                        <input type="text" class="add-product-inp" placeholder=" " value="approved"
+                                            readonly>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div
+                                style="margin-top:1.5rem; padding-top:1.2rem; border-top:1px solid rgba(200, 222, 252);">
+                                <div class="add-product-card-title" style="margin-bottom:1rem;">Change Password</div>
+                                <div class="add-product-form-grid">
+                                    <div>
+                                        <label class="add-product-label">New Password</label>
+                                        <div class="inp-wrap" style="margin-bottom:0;">
+                                            <input type="password" class="add-product-inp" placeholder=" ">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="add-product-label">Confirm Password</label>
+                                        <div class="inp-wrap" style="margin-bottom:0;">
+                                            <input type="password" class="add-product-inp" placeholder=" ">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="display:flex; justify-content:flex-end; margin-top:1.5rem;">
+                                <button class="dashboard-btn">
+                                    <i class="bi bi-check2"></i> Save Changes
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- log out -->
+            <div class="dashboard-sec" id="sec-logout">
+                <p class="dashboard-title text-danger">Log Out</p>
+                <p class="dashboard-sub text-secondary">Are You Sure You Want To Log Out ?</p>
+                <button class="logout-btn col-3 btn btn-danger">Log Out</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <script src="js/bootstrap.bundle.js"></script>
+</body>
+
+</html>

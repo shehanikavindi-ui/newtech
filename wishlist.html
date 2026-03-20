@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist | New Tech</title>
+
+    <!-- stylesheets -->
+    <link rel="stylesheet" href="css/bootstrap.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+
+    <link rel="icon" href="resources/logo.png" />
+</head>
+
+<body>
+
+    <header class="w-100 header">
+        <div class="header-top">
+            <p>Limited time: Buy any laptop & get a free wireless mouse! 🖱️</p>
+        </div>
+        <div class="header-center">
+            <div class="header-center-title" onclick="gotoHome();">
+                <h1>NEW <span>TECH</span></h1>
+            </div>
+            <div class="header-center-btns">
+                <button onclick="gotoSearch();"><i class="bi bi-search-heart-fill"></i></button>
+                <button onclick="gotoWishlist();"><i class="bi bi-suit-heart-fill"></i></button>
+                <button onclick="gotoCart();"><i class="bi bi-bag-check-fill"></i></button>
+                <button onclick="gotoProfile();"><i class="bi bi-person-fill"></i></button>
+                <button class="d-lg-none d-md-none d-sm-block canvas-btn btn btn-outline-dark" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
+                    <i class="bi bi-justify"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-wrapper">
+        <div class="wishlist-container">
+            <h2>My Wishlist</h2>
+            <div class="item-count" id="itemCountLabel">3 items in your cart</div>
+        </div>
+
+        <div class="wishlist-product-container">
+            <div class="product-container">
+                <div class="row row-cols-sm-2">
+
+                    <div class="product-card m-3">
+                        <div class="product-img mt-3">
+                            <img src="resources/products/1.png" alt="">
+                        </div>
+                        <div class="product-details mt-3">
+                            <h6 class="product-category">AUDIO</h6>
+                            <h6 class="product-title">Apple AirPods (2nd Generation) with Charging Case</h6>
+                            <h6 class="stars">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-half"></i>
+                            </h6>
+                            <p class="product-price">$ 79.99</p>
+                            <div class="product-btns">
+                                <button class="add-cart">Add to cart</button>
+                                <button class="add-wishlist"><i class="bi bi-suit-heart-fill"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card  m-3">
+                        <div class="product-img mt-3">
+                            <img src="resources/products/9.png" alt="">
+                        </div>
+                        <div class="product-details mt-3">
+                            <h6 class="product-category">TV & HOME THEATRE</h6>
+                            <h6 class="product-title">SHARP 32 INCH LED TV</h6>
+                            <h6 class="stars">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </h6>
+                            <p class="product-price">$ 189.99</p>
+                            <div class="product-btns">
+                                <button class="add-cart">Add to cart</button>
+                                <button class="add-wishlist"><i class="bi bi-suit-heart-fill"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card  m-3">
+                        <div class="product-img mt-3">
+                            <img src="resources/products/10.png" alt="">
+                        </div>
+                        <div class="product-details mt-3">
+                            <h6 class="product-category">TABLTES</h6>
+                            <h6 class="product-title">Blackview Tab 90 8GB RAM 128GB</h6>
+                            <h6 class="stars">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </h6>
+                            <p class="product-price">$ 154.22</p>
+                            <div class="product-btns">
+                                <button class="add-cart">Add to cart</button>
+                                <button class="add-wishlist"><i class="bi bi-suit-heart-fill"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer mt-5">
+        <span>© 2025 <strong>New Tech</strong>. All rights reserved.</span>
+        <span class="footer-divider">|</span>
+        <span>Designed & Developed by <strong>Admin Team</strong></span>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <script src="js/bootstrap.bundle.js"></script>
+</body>
+
+</html>

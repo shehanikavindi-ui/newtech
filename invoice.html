@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice #ORD-1001 | New Tech</title>
+
+    <link rel="stylesheet" href="css/bootstrap.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+    <link rel="icon" href="resources/logo.png" />
+</head>
+<body>
+
+    <div class="invoice-page">
+
+        <!-- Invoice Box -->
+        <div class="invoice-box">
+
+            <!-- Top -->
+            <div class="invoice-top">
+                <div>
+                    <h1 class="invoice-brand">NEW <span>TECH</span></h1>
+                    <p class="invoice-brand-sub">newtech.lk &nbsp;|&nbsp; support@newtech.lk &nbsp;|&nbsp; +94 11 234 5678</p>
+                </div>
+                <div class="invoice-meta">
+                    <h2 class="invoice-label">INVOICE</h2>
+                    <p><strong>Order ID:</strong> #ORD-1001</p>
+                    <p><strong>Date:</strong> 2025-01-05</p>
+                    <p><strong>Status:</strong> <span class="status-badge delivered">Delivered</span></p>
+                </div>
+            </div>
+
+            <hr class="invoice-divider" />
+
+            <!-- Bill To -->
+            <div class="invoice-bill-row">
+                <div class="invoice-bill-box">
+                    <p class="invoice-section-label">BILL TO</p>
+                    <p class="invoice-customer-name">Shehani Kavindi</p>
+                    <p>shehanikavindi@gmail.com</p>
+                    <p>+94 77 123 4567</p>
+                    <p>No 2, Lotus Lane, Colombo 7</p>
+                    <p>Western Province, Sri Lanka</p>
+                </div>
+                <div class="invoice-bill-box">
+                    <p class="invoice-section-label">PAYMENT</p>
+                    <p><strong>Method:</strong> Visa Card</p>
+                    <p><strong>Card:</strong> **** **** **** 4892</p>
+                    <p><strong>Paid On:</strong> 2025-01-05</p>
+                </div>
+            </div>
+
+            <hr class="invoice-divider" />
+
+            <!-- Items Table -->
+            <table class="invoice-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Unit Price</th>
+                        <th>Qty</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Apple AirPods (2nd Generation) with Charging Case</td>
+                        <td>Audio</td>
+                        <td>$79.99</td>
+                        <td>2</td>
+                        <td>$159.98</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Logitech K380 Keyboard</td>
+                        <td>Accessories</td>
+                        <td>$59.99</td>
+                        <td>1</td>
+                        <td>$59.99</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Totals -->
+            <div class="invoice-totals">
+                <div class="invoice-totals-inner">
+                    <div class="invoice-total-row">
+                        <span>Subtotal</span>
+                        <span>$219.97</span>
+                    </div>
+                    <div class="invoice-total-row">
+                        <span>Shipping Fee</span>
+                        <span>$5.50</span>
+                    </div>
+                    <div class="invoice-total-row discount">
+                        <span>Discount</span>
+                        <span>- $8.20</span>
+                    </div>
+                    <hr class="invoice-divider" />
+                    <div class="invoice-total-row grand">
+                        <span>Total</span>
+                        <span>$217.27</span>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="invoice-divider" />
+
+            <!-- Footer Note -->
+            <div class="invoice-footer-note">
+                <p>Thank you for shopping with <strong>New Tech</strong>! If you have any questions about this invoice, contact us at support@newtech.lk</p>
+                <p class="invoice-legal">This is a computer-generated invoice and does not require a signature.</p>
+            </div>
+
+            <!-- Actions -->
+            <div class="invoice-actions">
+                <button class="invoice-print-btn"><i class="bi bi-printer"></i> Print</button>
+                <button class="invoice-download-btn"><i class="bi bi-download"></i> Download PDF</button>
+                <button class="invoice-back-btn" onclick="gotoOrders();"><i class="bi bi-arrow-left"></i> Back</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

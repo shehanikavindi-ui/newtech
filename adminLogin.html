@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Tech</title>
+
+    <!-- stylesheets -->
+    <link rel="stylesheet" href="css/bootstrap.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+
+    <link rel="icon" href="resources/logo.png" />
+</head>
+<body>
+
+    <div class="index row">
+
+        <div class="index-lhs col-7 row">
+            <img src="resources/Store Logo.png" alt="" srcset="">
+        </div>
+
+        <div class="index-rhs col-5">
+
+            <div class="login-container m-4">
+                <h1 class="login-header"><span>.✦ ݁ </span> Admin Login <span> ݁ ✦.</span> </h1>
+                
+                <div class="d-flex justify-content-center mt-4"></div><fieldset class="login-fieldset m-5">
+                    <label for="un">Username</label><br>
+                    <input type="text" id="un"/><br>
+                    <label for="email">Password</label><br>
+                    <input type="password" id="password">
+                </fieldset>
+                <div class="login-fp d-flex">
+                    <a type="button" class="forgot-pw ms-3" data-bs-toggle="modal" data-bs-target="#fpModal">Forgot Password?</a>
+                </div>
+                <div class="btns mt-5">
+                    <button class="login-btn col-8" onclick="gotoDashboard();">Login</button>
+                </div>
+                <a href="index.html" class="admin-link me-3 mt-4">Customer Login here -></a>
+            </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/bootstrap.js"></script>    
+    <script src="js/bootstrap.bundle.js"></script>
+</body>
+</html>

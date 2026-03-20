@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Tech</title>
+
+    <!-- stylesheets -->
+    <link rel="stylesheet" href="css/bootstrap.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+
+    <link rel="icon" href="resources/logo.png" />
+</head>
+
+<body>
+    <header class="w-100 header">
+        <div class="header-top">
+            <p>Limited time: Buy any laptop & get a free wireless mouse! 🖱️</p>
+        </div>
+        <div class="header-center">
+            <div class="header-center-title" onclick="gotoHome();">
+                <h1>NEW <span>TECH</span></h1>
+            </div>
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="Search for products..." />
+                <button class="search-btn">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="filter">
+
+        <button class="filter-btn col-1">
+            <i class="bi bi-funnel-fill"></i>FILTER
+        </button>
+        <button class="filter-btn col-1 ms-2">
+            New Arrivals
+        </button>
+        <button class="filter-btn col-1 ms-2">
+            Sale Items
+        </button>
+
+        <div class="cat-dropdown ms-5 col-3">
+            <button class="dropdown-toggle col-12" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Categories
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Smartphones 📱</a></li>
+                <li><a class="dropdown-item" href="#">Laptops & Computers 💻</a></li>
+                <li><a class="dropdown-item" href="#">Tablets 🖥️</a></li>
+                <li><a class="dropdown-item" href="#">Audio 🎧</a></li>
+                <li><a class="dropdown-item" href="#">Gaming🎮</a></li>
+                <li><a class="dropdown-item" href="#">Wearables⌚</a></li>
+                <li><a class="dropdown-item" href="#">TV & Home Theatre📺</a></li>
+                <li><a class="dropdown-item" href="#">Smart Home🏠</a></li>
+                <li><a class="dropdown-item" href="#">Accessories🔌</a></li>
+            </ul>
+        </div>
+
+        <div class="price-range ms-4">
+            <label class="price-label">Price Range</label>
+            <div class="price-inputs">
+                <span>$ <input type="number" class="price-input" value="0" /></span>
+                <span class="price-dash"> — </span>
+                <span>$ <input type="number" class="price-input" value="1000" /></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="searched-products">
+        <p>" No Matching Results "</p>
+    </section>
+
+    <section class="suggestions">
+        <h2 class="text-center"> ───── You May Like ─────</h2>
+        <div class="product-container">
+            <div class="row">
+                <div class="product-card  m-3">
+                    <div class="product-img mt-3">
+                        <img src="resources/products/4.png" alt="">
+                    </div>
+                    <div class="product-details mt-3">
+                        <h6 class="product-category">AUDIO</h6>
+                        <h6 class="product-title">JBL Tune 710BT Over-Ear Headphones</h6>
+                        <h6 class="stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                            <i class="bi bi-star"></i>
+                        </h6>
+                        <p class="product-price">$ 59.99</p>
+                        <div class="product-btns">
+                            <button class="add-cart">Add to cart</button>
+                            <button class="add-wishlist"><i class="bi bi-suit-heart-fill"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card  m-3">
+                    <div class="product-img mt-3">
+                        <img src="resources/products/5.png" alt="">
+                    </div>
+                    <div class="product-details mt-3">
+                        <h6 class="product-category">ACCESSORIES</h6>
+                        <h6 class="product-title">Logitech K380 Keyboard</h6>
+                        <h6 class="stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                            <i class="bi bi-star"></i>
+                        </h6>
+                        <p class="product-price">$ 59.99</p>
+                        <div class="product-btns">
+                            <button class="add-cart">Add to cart</button>
+                            <button class="add-wishlist"><i class="bi bi-suit-heart-fill"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card  m-3">
+                    <div class="product-img mt-3">
+                        <img src="resources/products/6.png" alt="">
+                    </div>
+                    <div class="product-details mt-3">
+                        <h6 class="product-category">WEARABLE</h6>
+                        <h6 class="product-title">Moto 360 Gen 3 Smartwatch</h6>
+                        <h6 class="stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </h6>
+                        <p class="product-price">$ 149.99</p>
+                        <div class="product-btns">
+                            <button class="add-cart">Add to cart</button>
+                            <button class="add-wishlist"><i class="bi bi-suit-heart-fill"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card  m-3">
+                    <div class="product-img mt-3">
+                        <img src="resources/products/7.png" alt="">
+                    </div>
+                    <div class="product-details mt-3">
+                        <h6 class="product-category">SMARTPHONES</h6>
+                        <h6 class="product-title">Samsung Galaxy A17 (6GB RAM | 128GB)</h6>
+                        <h6 class="stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </h6>
+                        <p class="product-price">$ 207.99</p>
+                        <div class="product-btns">
+                            <button class="add-cart">Add to cart</button>
+                            <button class="add-wishlist"><i class="bi bi-suit-heart-fill"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card m-3">
+                    <div class="product-img mt-3">
+                        <img src="resources/products/1.png" alt="">
+                    </div>
+                    <div class="product-details mt-3">
+                        <h6 class="product-category">AUDIO</h6>
+                        <h6 class="product-title">Apple AirPods (2nd Generation) with Charging Case</h6>
+                        <h6 class="stars">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                        </h6>
+                        <p class="product-price">$ 79.99</p>
+                        <div class="product-btns">
+                            <button class="add-cart">Add to cart</button>
+                            <button class="add-wishlist"><i class="bi bi-suit-heart-fill"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <script src="js/bootstrap.bundle.js"></script>
+</body>
+
+</html>
